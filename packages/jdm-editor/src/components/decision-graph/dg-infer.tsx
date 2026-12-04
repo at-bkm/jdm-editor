@@ -167,7 +167,7 @@ const inferNodeTypes: InferNodeTypes = ({ decisionGraph, nodeTypes, customNodes 
         nodeSpecification[node.type as NodeKind]?.inferTypes ??
         customNodes.find((n) => n.kind === node.type)?.inferTypes;
       if (!inferTypes) {
-        return;
+        continue;
       }
 
       const input =
@@ -183,7 +183,7 @@ const inferNodeTypes: InferNodeTypes = ({ decisionGraph, nodeTypes, customNodes 
       const prevContent = prevState.decisionGraph.nodes.find((n) => n.id === node.id)?.content;
       const needsUpdate = inferTypes.needsUpdate(node.content, prevContent) || !input.equal(prevInput);
       if (!needsUpdate && draft?.[node.id]?.[NodeTypeKind.InferredOutput]) {
-        return;
+        continue;
       }
 
       const inferredOutputType = inferTypes.determineOutputType({ input, content: node.content });
